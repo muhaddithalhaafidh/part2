@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import Person from './componenet/Person';
+
+import Persons from './componenet/Persons';
+import Filter from './componenet/Filter';
+import PersonForm from './componenet/PersonForm';
+
 const App = () => {
   const [persons, setPersons] = useState([
     { name: 'Arto Hellas', number: '040-123456' },
@@ -10,21 +14,21 @@ const App = () => {
   const [newPerson, setNewPerson] = useState({ name: '', number: '' });
   const [filterName, setFilterName] = useState('');
 
+  const handleFilterChange = event => {
+    setFilterName(event.target.value);
+  };
+
   const personsToShow = filterName
     ? persons.filter(person =>
         person.name.toLowerCase().includes(filterName.toLowerCase()),
       )
     : persons;
 
-  const handleFilterChange = event => {
-    setFilterName(event.target.value);
-  };
-
   const handlePersonChange = event => {
     setNewPerson({ ...newPerson, [event.target.name]: event.target.value });
   };
 
-  const addName = event => {
+  const addPerson = event => {
     event.preventDefault();
     if (
       persons.some(
@@ -43,47 +47,15 @@ const App = () => {
     <div>
       <h2>Phonebook</h2>
 
-      <div>
-        filter shown with{' '}
-        <input
-          onChange={handleFilterChange}
-          value={filterName}
-          name='filterName'
-        />
-      </div>
+      <Filter filterName={filterName} handleFilterChange={handleFilterChange} />
 
-      <div>
-        <h2>Add a new</h2>
+      <PersonForm
+        newPerson={newPerson}
+        handlePersonChange={handlePersonChange}
+        addPerson={addPerson}
+      />
 
-        <form onSubmit={addName}>
-          <div>
-            name:{' '}
-            <input
-              onChange={handlePersonChange}
-              value={newPerson.name}
-              name='name'
-            />
-          </div>
-          <div>
-            number:{' '}
-            <input
-              onChange={handlePersonChange}
-              value={newPerson.number}
-              name='number'
-            />
-          </div>
-          <div>
-            <button type='submit'>add</button>
-          </div>
-        </form>
-      </div>
-
-      <div>
-        <h2>Numbers</h2>
-        {personsToShow.map(person => (
-          <Person key={person.name} person={person} />
-        ))}
-      </div>
+      <Persons personsToShow={personsToShow} />
     </div>
   );
 };
