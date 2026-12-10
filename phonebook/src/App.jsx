@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import Person from './componenet/Person';
 const App = () => {
-  const [persons, setPersons] = useState([{ name: 'Arto Hellas' }]);
-  const [newName, setNewName] = useState('');
+  const [persons, setPersons] = useState([
+    { name: 'Arto Hellas', number: '040-123456' },
+  ]);
+  const [newPerson, setNewPerson] = useState({ name: '', number: '' });
 
-  const handleNameChange = event => {
-    setNewName(event.target.value);
+  const handlePersonChange = event => {
+    setNewPerson({ ...newPerson, [event.target.name]: event.target.value });
   };
 
   const addName = event => {
@@ -13,15 +15,15 @@ const App = () => {
     if (
       persons.some(
         person =>
-          person.name.toLocaleLowerCase() === newName.toLocaleLowerCase(),
+          newPerson.name.toLocaleLowerCase() ===
+          person.name.toLocaleLowerCase(),
       )
     ) {
-      alert(`${newName} is already added to phonebook`);
-      setNewName('');
+      alert(`${newPerson.name} is already added to phonebook`);
+      setNewPerson({ name: '', number: '' });
     } else {
-      const newPerson = { name: newName };
       setPersons(persons.concat(newPerson));
-      setNewName('');
+      setNewPerson({ name: '', number: '' });
     }
   };
 
@@ -30,7 +32,20 @@ const App = () => {
       <h2>Phonebook</h2>
       <form onSubmit={addName}>
         <div>
-          name: <input onChange={handleNameChange} value={newName} />
+          name:{' '}
+          <input
+            onChange={handlePersonChange}
+            value={newPerson.name}
+            name='name'
+          />
+        </div>
+        <div>
+          number:{' '}
+          <input
+            onChange={handlePersonChange}
+            value={newPerson.number}
+            name='number'
+          />
         </div>
         <div>
           <button type='submit'>add</button>
