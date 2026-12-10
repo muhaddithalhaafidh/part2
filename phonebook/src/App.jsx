@@ -10,11 +10,19 @@ const App = () => {
 
   const addName = event => {
     event.preventDefault();
-    const nameObject = {
-      name: newName,
-    };
-    setPersons(persons.concat(nameObject));
-    setNewName('');
+    if (
+      persons.some(
+        person =>
+          person.name.toLocaleLowerCase() === newName.toLocaleLowerCase(),
+      )
+    ) {
+      alert(`${newName} is already added to phonebook`);
+      setNewName('');
+    } else {
+      const newPerson = { name: newName };
+      setPersons(persons.concat(newPerson));
+      setNewName('');
+    }
   };
 
   return (
